@@ -10,16 +10,9 @@
 </summary>
 
 <bloquote>
-In this section students must design and implement the database structure (mainly the data model).
-
-In this section you must implement:
-<ul>
-<li>The database table structure.</li>
-<li>The data models (ORM)</li>
-<li>Data models access methods (if needed)</li>
-<li>Populating the database using the models you have created</li>
-<ul>
+Basically, we used the **MongoDB Database** and followed the **Model-View-Controller (MVC)** software architecture to implement the chat application. We created different models, views, and controllers in this architecture to handle all functionalities of this application based on APIs. We developed three **Schmas **for each main functionality which contains different attributes.
 </bloquote>
+
 <strong>In this section you should aim for a high quality small implementation instead of implementing a lot of features containing bugs and lack of proper documentation.</strong>
 <h3>SECTION GOALS:</h3>
 <ol>
