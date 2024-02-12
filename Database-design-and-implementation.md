@@ -152,7 +152,6 @@ Each model has its own schema defined using Mongoose with appropriate data types
 
 ChatApp-ERD (https://drive.google.com/file/d/16OnWF4fXCKIwfJZ1ay61TMdvvi9gM3e9/view?usp=drive_link)
 
-
 ---
 
 ## Database implementation
