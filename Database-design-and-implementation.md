@@ -41,11 +41,13 @@ You can get a maximum of 5 points after completing this section. More detailed e
 # Database design and implementation
 
 ## Database design
+
 <details>
 <summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
+:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Description</strong>
+</summary>
 
-## **Description**
+<bloquote>
 For the second submission, we created the database for our real-time chat application. By using the MongoDB database, we established a connection with express.js and node.js. We followed the **Model-View-Controller (MVC)** software architectural pattern. We divided the application structure into three interconnected components:
 
 ### **Model:** 
@@ -64,22 +66,49 @@ This layer is responsible for presenting the data to the user through the web in
 ### **Controller:** 
 Finally, the Controller acts as the middle layer between the model and the view in the software application. It is responsible for receiving user input and requests from the view or routes, processing this information, interacting with the model to perform any necessary actions or retrieve data, and then updating the route with the actual results. For this, we also developed three main controllers for handling real-time user communication.
 
-</summary>
 
+Each model has its own schema defined using Mongoose with appropriate data types, validations, and references to other models where necessary.
+
+## User Model:
+
+* userId (primary key): String, unique identifier for each user.
+* username: String, name chosen by the user for identification.
+* email: String, email address of the user.
+* password: String, password chosen by the user for authentication.
+* isUserOnline: Boolean, indicates whether the user is currently online.
+* resetPasswordToken: String, token used for resetting the user's password.
+* resetPasswordExpires: Date, timestamp when the password reset token expires.
+* timestamp: Date, timestamp indicating when the user record was created.
+
+## Channel Model / channelListModel:
+
+* channelId (primary key): String, unique identifier for each channel.
+* name: String, name of the channel.
+* description: String, description of the channel.
+* createdBy (foreign key): String, references the userId of the user who created the channel.
+* timestamp: Date, timestamp indicating when the channel was created.
+
+## Message Model / messagesInChannel:
+
+* messageId (primary key): String, unique identifier for each message.
+* channelId (foreign key): String, references the channelId of the channel to which the message belongs.
+* userId (foreign key): String, references the userId of the user who sent the message.
+* content: String, content of the message.
+* timestamp: Date, timestamp indicating when the message was sent.
+
+## Relationship
+
+* **User-Channel Relationship:** One-to-Many (One user can create multiple channels, but each channel is created by one user). Both of these models will establish a relationship through an intermediate table named **UserChannel**, which has userId and channelId as foreign keys.
+* **User-Message Relationship:** One-to-Many (One user can send multiple messages, but each message is sent by one user).
+* **Channel-Message Relationship:** One-to-Many (One channel can contain multiple messages, but each message belongs to one channel).
+</bloquote>
+
+</details>
+
+
+<details>
 <bloquote>
-Describe your database. The documentation must include:
-<ul>
-<li>A name and a short description of each database model. Describe, in one or two sentences, what the model represents.</li>
-<li>An enumeration of the attributes (columns) of each model. Each attribute must include:
-	<ul>
-		<li>Its type and restrictions (values that can take)</li>
-		<li>A short description of the attribute whenever the name is not explicit enough. E.g. If you are describing the users of a "forum", it is not necessary to explain the attributes "name", "surname" or "address" </li>because their meanings are obvious.
-		<li>Characteristics of this attribute (e.g. if it is unique, if it contains default values)</li>
-	</ul>
-</li>
-<li>Connection with other models (primary keys and foreign keys)</li>
-<li>Other keys</li>
-</ul>
+
 You can use the table skeleton provided below
 
 For this section you can use a visual tool to generate a diagram. Be sure that the digram contains all the information provided in the models. Some tools you can use include: <a href="https://www.dbdesigner.net/">https://dbdesigner.net/</a>, <a href="https://www.lucidchart.com/pages/tour/ER_diagram_tool">https://www.lucidchart.com/pages/tour/ER_diagram_tool</a>, <a href="https://dbdiffo.com/">https://dbdiffo.com/</a>
@@ -99,7 +128,9 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 ||||||| 
 ||||||| 
 
-:pencil2: *Do not forget to include a diagram presenting the relations*
+:pencil2: *Do not forget to include a diagram presenting the relations.*
+
+<img src="" alt="ERD - Real Time Chat App">
 
 ---
 
