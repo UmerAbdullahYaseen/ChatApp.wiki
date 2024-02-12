@@ -130,7 +130,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 :pencil2: *Do not forget to include a diagram presenting the relations.*
 
-![ChatApp-ERD] (https://drive.google.com/file/d/15pJcxqFuFOQrTDwq79pryw86wJsb39uw/view?usp=sharing)
+![ChatApp-ERD] (https://drive.google.com/file/d/16OnWF4fXCKIwfJZ1ay61TMdvvi9gM3e9/view?usp=drive_link)
 
 
 ---
