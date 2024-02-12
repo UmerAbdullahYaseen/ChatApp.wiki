@@ -9,10 +9,6 @@
 :bookmark_tabs:&nbsp;&nbsp;<strong>Chapter summary</strong>
 </summary>
 
-<bloquote>
-Basically, we used the **MongoDB Database** and followed the **Model-View-Controller (MVC)** software architecture to implement the chat application. We created different models, views, and controllers in this architecture to handle all functionalities of our application based on APIs. We developed three schemas for each main functionality, which contain different attributes.
-</bloquote>
-
 <strong>In this section you should aim for a high-quality, small implementation instead of implementing a lot of features containing bugs and lack of proper documentation.</strong>
 <h3>SECTION GOALS:</h3>
 <ol>
@@ -105,18 +101,6 @@ Each model has its own schema defined using Mongoose with appropriate data types
 
 </details>
 
-
-<details>
-<bloquote>
-
-You can use the table skeleton provided below
-
-For this section you can use a visual tool to generate a diagram. Be sure that the digram contains all the information provided in the models. Some tools you can use include: <a href="https://www.dbdesigner.net/">https://dbdesigner.net/</a>, <a href="https://www.lucidchart.com/pages/tour/ER_diagram_tool">https://www.lucidchart.com/pages/tour/ER_diagram_tool</a>, <a href="https://dbdiffo.com/">https://dbdiffo.com/</a>
-
-</bloquote>
-
-</details>
-
 ---
 
 <details>
@@ -156,7 +140,7 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 | channelId | ObjectId | MongoDB ObjectId | Unique identifier for each channel | Unique | Primary Key |
 | name | String | Any string | Name of the channel | NOT NULL |
 | description | String | Any string | Description of the channel | NOT NULL |
-| creaedBy | ObjectId | Reference to User Table | ID of the user who created the channel | NOT NULL |
+| createdBy | ObjectId | Reference to User Table | ID of the user who created the channel | NOT NULL |
 | memebrs | Array of ObjectId | Reference to User Table | IDs of users who are members of the channel | 
 | timestamp | Date | Date/time | Date/time of user creation | Default: Current date/time |
 
