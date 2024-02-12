@@ -130,7 +130,8 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 :pencil2: *Do not forget to include a diagram presenting the relations.*
 
-<img src="" alt="ERD - Real Time Chat App">
+![ChatApp-ERD](https://drive.google.com/file/d/15pJcxqFuFOQrTDwq79pryw86wJsb39uw/view?usp=sharing)
+
 
 ---
 
