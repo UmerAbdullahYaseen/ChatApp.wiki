@@ -119,16 +119,52 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 ---
 
-:pencil2: *The table can have the following structure*
+<details>
+<summary>
+:heavy_check_mark:&nbsp;&nbsp;&nbsp;&nbsp; <strong>Tables</strong>
+</summary>
+
+<bloquote>
+
+## User Table
 
 |**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
-|:------: |:-------:|:--------------:|:-------------:|:-----------------: |:--------:|
-|Name of the attribute|Attribute type|Values that the type can take|Description of the attribute|Uniquenes, default...| keys and foreign keys|
-||||||| 
-||||||| 
-||||||| 
+|---------|---------|----------------|---------------|--------------------|----------|
+| userId | ObjectId | MongoDB ObjectId | Unique identifier for each user | Unique | Primary Key |
+| username | String | Any string | User's chosen username | NOT NULL, Unique, 3>= length <= 30 |
+| email | String | Valid email addresses | User's email address | NOT NULL, Unique |
+| password | String | Encrypted password | User's password | NOT NULL, 6>= length <= 100 |
+| isUserOnline | Boolean | true/false | Indicates whether the user is currently online | Default: false |
+| timestamp | Date | Date/time | Date/time of user creation | Default: Current date/time |
 
-:pencil2: *Do not forget to include a diagram presenting the relations.*
+
+## Message Table
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|---------|---------|----------------|---------------|--------------------|----------|
+| messageId | ObjectId | MongoDB ObjectId | Unique identifier for each user | Unique | Primary Key |
+| channelId | String | Reference to Channel Table | ID of the channel the message belongs to | NOT NULL | Foreign Key (Channel Table) |
+| userId | String | Reference to User Table | ID of the user who sent the message | NOT NULL | | Foreign Key (User Table) |
+| content | String | Any String | Content of the message | NOT NULL |
+| timestamp | Date | Date/time | Date/time of user creation | Default: Current date/time |
+
+
+## Channel Table
+
+|**Name** | **Type**|**Restrictions**|**Description**|**Characteristics** | **Links**|
+|---------|---------|----------------|---------------|--------------------|----------|
+| channelId | ObjectId | MongoDB ObjectId | Unique identifier for each channel | Unique | Primary Key |
+| name | String | Any string | Name of the channel | NOT NULL |
+| description | String | Any string | Description of the channel | NOT NULL |
+| creaedBy | ObjectId | Reference to User Table | ID of the user who created the channel | NOT NULL |
+| memebrs | Array of ObjectId | Reference to User Table | IDs of users who are members of the channel | 
+| timestamp | Date | Date/time | Date/time of user creation | Default: Current date/time |
+
+</bloquote>
+
+</details>
+
+## Diagram
 
 ChatApp-ERD (https://drive.google.com/file/d/16OnWF4fXCKIwfJZ1ay61TMdvvi9gM3e9/view?usp=drive_link)
 
