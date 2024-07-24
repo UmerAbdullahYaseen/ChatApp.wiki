@@ -63,16 +63,6 @@ While the following resources are not implemented yet, they are worth mentioning
 
 </details>
 
-
----
-
-:pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
-
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
-
 ---
 
 ## Basic implementation
