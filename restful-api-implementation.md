@@ -66,35 +66,6 @@ While the following resources are not implemented yet, they are worth mentioning
 ---
 
 ## Basic implementation
-<details>
-<summary>
-:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
-</summary>
-
-<bloquote>
-<strong>The code repository must contain: </strong>
-<ol>
-	<li>The source code for the RESTful API&nbsp;</li>
-	<li>The external libraries that you have used</li>
-	<li>We recommend to include a set of scripts to setup and run your server </li>
-	<li>A database file or the necessary files and scripts to automatically populate your database.</li>
-	<li>A <a href="documents/README.md">README.md</a> file containing:
-		<ul>
-			<li>Dependencies (external libraries)</li>
-			<li>How to setup the framework.</li>
-			<li>How to populate and setup the database.</li>
-			<li>How to setup (e.g. modifying any configuration files) and run your RESTful API.</li>
-			<li>The URL to access your API (usually <em>nameofapplication/api/version/</em>)=&gt; the path to your application.</li>
-		</ul>
-	</li>
-</ol>
-<em>Do not forget to include in the <a href="doc/README.md">README.md</a> file which is the path to access to your application remotely.</em>
-
-<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). 
-&nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources. Always provide a link to the original source. This includes links to the course material.</strong>
-</bloquote>
-
-</details>
 
 ---
 :pencil2: *You do not need to write anything in this section, just complete the implementation.*
