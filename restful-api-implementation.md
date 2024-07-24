@@ -179,10 +179,8 @@ A list of all resourcess. Each resource should include its URL, a short descript
 ### Auth Endpoints
 
 <details>
-<summary>
-<strong>Register a new user</strong>
-</summary>
-<p>
+<summary><strong>Register a new user</strong></summary>
+
 - **URL:** `/api/auth/users`  
 - **Method:** `POST`  
 - **Description:** Registers a new user.  
@@ -193,7 +191,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 - **Responses:**  
   - `201 Created` - User created successfully.  
   - `400 Bad Request` - User already exists or validation error.  
-</p>
+
 </details>
 
 <details>
