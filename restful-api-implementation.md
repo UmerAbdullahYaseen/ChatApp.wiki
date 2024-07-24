@@ -396,8 +396,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 <p>The API returns standard HTTP status codes to indicate success or failure of an API request. Error responses include a message explaining the error.
 
 - `200 OK` - Request succeeded.
-- `
-
+- `500 Internal Server Error` - Error fetching messages.
 ---
 
 ### RESTful API testing
