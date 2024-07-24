@@ -375,20 +375,6 @@ The API returns standard HTTP status codes to indicate success or failure of an 
 </p>
 </details>
 
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Error Handling</strong>
-</summary>
-<p>The API returns standard HTTP status codes to indicate success or failure of an API request. Error responses include a message explaining the error.
-
-- `200 OK` - Request succeeded.
-- `400 Bad Request` - The request could not be understood or was missing required parameters.
-- `401 Unauthorized` - Authentication failed or user does not have permissions for the desired action.
-- `404 Not Found` - Resource was not found.
-- `500 Internal Server Error` - An error occurred on the server.
-</p>
-</details>
-
 ### RESTful API testing
 <details>
 <summary>
