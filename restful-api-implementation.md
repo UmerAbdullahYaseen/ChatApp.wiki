@@ -176,7 +176,6 @@ A list of all resourcess. Each resource should include its URL, a short descript
 :bookmark_tabs:&nbsp;&nbsp;<strong>API Endpoints</strong>
 </summary>
 <p>
-
 ### Auth Endpoints
 
 <details>
@@ -187,7 +186,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 - **URL:** `/api/auth/users`  
 - **Method:** `POST`  
 - **Description:** Registers a new user.  
-- **Body Parameters:** 
+- **Body Parameters:**  
   - `username` (String) - The user's username.  
   - `email` (String) - The user's email.  
   - `password` (String) - The user's password.  
@@ -205,7 +204,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 - **URL:** `/api/auth/login`  
 - **Method:** `POST`  
 - **Description:** Logs in a user.  
-- **Body Parameters:** 
+- **Body Parameters:**  
   - `email` (String) - The user's email.  
   - `password` (String) - The user's password.  
 - **Responses:**  
@@ -269,7 +268,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 - **URL:** `/api/channels`  
 - **Method:** `POST`  
 - **Description:** Creates a new channel.  
-- **Body Parameters:** 
+- **Body Parameters:**  
   - `name` (String) - The name of the channel.  
   - `description` (String) - The description of the channel.  
 - **Responses:**  
@@ -316,7 +315,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 - **URL:** `/api/channels/:channelId`  
 - **Method:** `PUT`  
 - **Description:** Updates a channel by ID.  
-- **Body Parameters:** 
+- **Body Parameters:**  
   - `name` (String) - The name of the channel.  
   - `description` (String) - The description of the channel.  
 - **Responses:**  
@@ -352,7 +351,7 @@ A list of all resourcess. Each resource should include its URL, a short descript
 - **URL:** `/api/messages/channels/:channelId/messages`  
 - **Method:** `POST`  
 - **Description:** Sends a message to a specific channel.  
-- **Body Parameters:** 
+- **Body Parameters:**  
   - `content` (String) - The content of the message.  
 - **Responses:**  
   - `201 Created` - Message sent successfully.  
@@ -387,7 +386,6 @@ A list of all resourcess. Each resource should include its URL, a short descript
   - `500 Internal Server Error` - Error deleting message.  
 </p>
 </details>
-
 </p>
 </details>
 
@@ -395,15 +393,13 @@ A list of all resourcess. Each resource should include its URL, a short descript
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Error Handling</strong>
 </summary>
-<p>
-The API returns standard HTTP status codes to indicate success or failure of an API request. Error responses include a message explaining the error.
+<p>The API returns standard HTTP status codes to indicate success or failure of an API request. Error responses include a message explaining the error.
 
 - `200 OK` - Request succeeded.
-- `201 Created` - Resource created successfully.
-- `400 Bad Request` - Bad request due to client error.
-- `401 Unauthorized` - Authentication failed or user not authorized.
-- `404 Not Found` - Resource not found.
-- `500 Internal Server Error` - Server encountered an error.
+- `400 Bad Request` - The request could not be understood or was missing required parameters.
+- `401 Unauthorized` - Authentication failed or user does not have permissions for the desired action.
+- `404 Not Found` - Resource was not found.
+- `500 Internal Server Error` - An error occurred on the server.
 </p>
 </details>
 
