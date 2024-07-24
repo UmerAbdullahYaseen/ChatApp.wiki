@@ -172,10 +172,9 @@ A list of all resourcess. Each resource should include its URL, a short descript
 </details>
 
 <details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>API Endpoints</strong>
-</summary>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>API Endpoints</strong></summary>
 <p>
+
 ### Auth Endpoints
 
 <details>
@@ -195,10 +194,8 @@ A list of all resourcess. Each resource should include its URL, a short descript
 </details>
 
 <details>
-<summary>
-<strong>Login</strong>
-</summary>
-<p>
+<summary><strong>Login</strong></summary>
+
 - **URL:** `/api/auth/login`  
 - **Method:** `POST`  
 - **Description:** Logs in a user.  
@@ -209,28 +206,24 @@ A list of all resourcess. Each resource should include its URL, a short descript
   - `200 OK` - Returns a JWT token.  
   - `401 Unauthorized` - Invalid credentials.  
   - `404 Not Found` - User not found.  
-</p>
+
 </details>
 
 <details>
-<summary>
-<strong>Get all users</strong>
-</summary>
-<p>
+<summary><strong>Get all users</strong></summary>
+
 - **URL:** `/api/auth/users`  
 - **Method:** `GET`  
 - **Description:** Retrieves a list of all users.  
 - **Responses:**  
   - `200 OK` - Returns a list of users.  
   - `500 Internal Server Error` - Error fetching users.  
-</p>
+
 </details>
 
 <details>
-<summary>
-<strong>Get user by ID</strong>
-</summary>
-<p>
+<summary><strong>Get user by ID</strong></summary>
+
 - **URL:** `/api/auth/allusers/:userId`  
 - **Method:** `GET`  
 - **Description:** Retrieves a user by ID.  
@@ -238,14 +231,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
   - `200 OK` - Returns user data.  
   - `404 Not Found` - User not found.  
   - `500 Internal Server Error` - Error fetching user.  
-</p>
+
 </details>
 
 <details>
-<summary>
-<strong>Delete user</strong>
-</summary>
-<p>
+<summary><strong>Delete user</strong></summary>
+
 - **URL:** `/api/auth/users/:userId`  
 - **Method:** `DELETE`  
 - **Description:** Deletes a user by ID.  
@@ -253,16 +244,14 @@ A list of all resourcess. Each resource should include its URL, a short descript
   - `200 OK` - User deleted successfully.  
   - `404 Not Found` - User not found.  
   - `500 Internal Server Error` - Error deleting user.  
-</p>
+
 </details>
 
 ### Channel Endpoints
 
 <details>
-<summary>
-<strong>Create a new channel</strong>
-</summary>
-<p>
+<summary><strong>Create a new channel</strong></summary>
+
 - **URL:** `/api/channels`  
 - **Method:** `POST`  
 - **Description:** Creates a new channel.  
@@ -273,28 +262,24 @@ A list of all resourcess. Each resource should include its URL, a short descript
   - `201 Created` - Channel created successfully.  
   - `400 Bad Request` - Channel name already exists.  
   - `500 Internal Server Error` - Error creating channel.  
-</p>
+
 </details>
 
 <details>
-<summary>
-<strong>Get all channels</strong>
-</summary>
-<p>
+<summary><strong>Get all channels</strong></summary>
+
 - **URL:** `/api/channels`  
 - **Method:** `GET`  
 - **Description:** Retrieves a list of all channels.  
 - **Responses:**  
   - `200 OK` - Returns a list of channels.  
   - `500 Internal Server Error` - Error fetching channels.  
-</p>
+
 </details>
 
 <details>
-<summary>
-<strong>Get channel details</strong>
-</summary>
-<p>
+<summary><strong>Get channel details</strong></summary>
+
 - **URL:** `/api/channels/:channelId`  
 - **Method:** `GET`  
 - **Description:** Retrieves details of a specific channel.  
@@ -302,14 +287,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
   - `200 OK` - Returns channel details.  
   - `404 Not Found` - Channel not found.  
   - `500 Internal Server Error` - Error fetching channel details.  
-</p>
+
 </details>
 
 <details>
-<summary>
-<strong>Update channel</strong>
-</summary>
-<p>
+<summary><strong>Update channel</strong></summary>
+
 - **URL:** `/api/channels/:channelId`  
 - **Method:** `PUT`  
 - **Description:** Updates a channel by ID.  
@@ -321,14 +304,12 @@ A list of all resourcess. Each resource should include its URL, a short descript
   - `400 Bad Request` - Invalid channel ID.  
   - `404 Not Found` - Channel not found.  
   - `500 Internal Server Error` - Error updating channel.  
-</p>
+
 </details>
 
 <details>
-<summary>
-<strong>Delete channel</strong>
-</summary>
-<p>
+<summary><strong>Delete channel</strong></summary>
+
 - **URL:** `/api/channels/:channelId`  
 - **Method:** `DELETE`  
 - **Description:** Deletes a channel by ID.  
@@ -336,16 +317,14 @@ A list of all resourcess. Each resource should include its URL, a short descript
   - `200 OK` - Channel deleted successfully.  
   - `404 Not Found` - Channel not found.  
   - `500 Internal Server Error` - Error deleting channel.  
-</p>
+
 </details>
 
 ### Message Endpoints
 
 <details>
-<summary>
-<strong>Send a message to a channel</strong>
-</summary>
-<p>
+<summary><strong>Send a message to a channel</strong></summary>
+
 - **URL:** `/api/messages/channels/:channelId/messages`  
 - **Method:** `POST`  
 - **Description:** Sends a message to a specific channel.  
@@ -354,36 +333,45 @@ A list of all resourcess. Each resource should include its URL, a short descript
 - **Responses:**  
   - `201 Created` - Message sent successfully.  
   - `500 Internal Server Error` - Error sending message.  
-</p>
+
 </details>
 
 <details>
-<summary>
-<strong>Get messages for a specific channel</strong>
-</summary>
-<p>
+<summary><strong>Get messages for a specific channel</strong></summary>
+
 - **URL:** `/api/messages/channels/:channelId/messages`  
 - **Method:** `GET`  
 - **Description:** Retrieves messages for a specific channel.  
 - **Responses:**  
   - `200 OK` - Returns a list of messages.  
   - `500 Internal Server Error` - Error fetching messages.  
-</p>
+
 </details>
 
 <details>
-<summary>
-<strong>Delete a message</strong>
-</summary>
-<p>
+<summary><strong>Delete a message</strong></summary>
+
 - **URL:** `/api/messages/:messageId`  
 - **Method:** `DELETE`  
 - **Description:** Deletes a message by ID.  
 - **Responses:**  
   - `200 OK` - Message deleted successfully.  
   - `500 Internal Server Error` - Error deleting message.  
+
+</details>
 </p>
 </details>
+
+<details>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>Error Handling</strong></summary>
+<p>
+The API returns standard HTTP status codes to indicate success or failure of an API request. Error responses include a message explaining the error.
+
+- `200 OK` - Request succeeded.
+- `400 Bad Request` - The request could not be understood or was missing required parameters.
+- `401 Unauthorized` - Authentication failed or user does not have permissions for the desired action.
+- `404 Not Found` - Resource was not found.
+- `500 Internal Server Error` - An error occurred on the server.
 </p>
 </details>
 
