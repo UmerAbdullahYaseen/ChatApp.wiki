@@ -426,7 +426,103 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 </bloquote>
 
 </details>
+<details>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>REST Principles</strong></summary>
+<p>
+1. Addressability
+Addressability refers to the ability of a resource to be uniquely identified by a URL. In REST, every resource should have a unique URL that allows it to be accessed and manipulated independently.
 
+User Resources: Users can be accessed via the URL /api/auth/users/:userId, where :userId is the unique identifier for a user.
+Channel Resources: Channels are managed via URLs such as /api/channels/:channelId, where :channelId uniquely identifies each channel.
+Message Resources: Messages are identified and accessed via /api/messages/:messageId.
+Each URL directly maps to a resource or a collection of resources, enabling easy access and management.
+
+2. Uniform Interface
+Uniform Interface is a key constraint of REST that simplifies the architecture by having a consistent and standard way of interacting with resources. This includes using standard HTTP methods and status codes.
+
+HTTP Methods: The API uses standard HTTP methods to interact with resources:
+
+GET is used to retrieve resources. Examples:
+/api/auth/users to get all users.
+/api/channels/:channelId to get details of a specific channel.
+POST is used to create new resources. Examples:
+/api/auth/users to register a new user.
+/api/channels to create a new channel.
+PUT is used to update existing resources. Example:
+/api/channels/:channelId to update channel details.
+DELETE is used to remove resources. Examples:
+/api/auth/users/:userId to delete a user.
+/api/messages/:messageId to delete a message.
+Consistent Responses: The API returns standard HTTP status codes for different outcomes:
+
+200 OK - Request succeeded.
+201 Created - Resource successfully created.
+400 Bad Request - The request could not be understood or was missing required parameters.
+404 Not Found - Resource was not found.
+500 Internal Server Error - An error occurred on the server.
+</p>
+</details>
+<details>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>Statelessness and Authentication</strong></summary>
+<p>
+Statelessness
+Statelessness is a core principle of REST that dictates that each request from a client to the server must contain all the necessary information to understand and process the request. The server does not retain any client-specific information between requests.
+
+Principle: Every request is self-contained and independent. The server does not store any session information about the client.
+Implementation: The API uses JWT (JSON Web Tokens) to handle user authentication. Each request that requires authentication must include a JWT token in the Authorization header.
+Authentication Using JWT
+JSON Web Tokens (JWT) are used to authenticate users and protect API endpoints. Here’s how the authentication process works:
+
+1. Logging In and Receiving a JWT Token
+
+Endpoint: /api/auth/login
+
+Method: POST
+
+Description: Authenticates a user and provides a JWT token upon successful login.
+
+Request Body:
+
+json
+کوڈ کاپی کریں
+{
+  "email": "user@example.com",
+  "password": "userpassword"
+}
+Responses:
+
+200 OK - Successfully authenticated. The response includes the JWT token.
+401 Unauthorized - Authentication failed. Invalid email or password.
+Example Response:
+
+json
+کوڈ کاپی کریں
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJ1c...bU4yYzIyIiwiaWF0IjoxNjEyMzQ5NzY1LCJleHB...2F9F"
+}
+2. Using the Token for Authentication
+
+Endpoints: Protected routes such as /api/channels, /api/messages, etc.
+Method: GET, POST, PUT, DELETE
+Process:
+
+Include Token in Requests: The client includes the JWT token in the Authorization header of the request.
+
+http
+کوڈ کاپی کریں
+Authorization: Bearer <your-jwt-token>
+Token Validation: The server middleware (authMiddleware.js) validates the token and extracts user information.
+
+javascript
+کوڈ کاپی کریں
+const token = req.headers.authorization?.split(' ')[1];
+const decoded = jwt.verify(token, process.env.JWT_SECRET);
+Authentication: If the token is valid and not expired, the server allows access to the requested resource. If invalid or expired, it returns a 401 Unauthorized status.
+
+Token Expiration: Tokens are set to expire after 1 hour. Requests with expired tokens result in a 401 Unauthorized response, requiring re-authentication.
+
+</p>
+</details>
 ---
 
 :pencil2: *Write your text here*
