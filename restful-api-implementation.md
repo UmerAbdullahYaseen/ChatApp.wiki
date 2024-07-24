@@ -94,6 +94,309 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 ---
 :pencil2: *You do not need to write anything in this section, just complete the implementation.*
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Project Overview</strong>
+</summary>
+<p>This project is a Node.js RESTful API for managing users, channels, and messages. The API uses MongoDB for the database, with Mongoose as the ODM, and JWT for authentication.</p>
+</details>
+
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Dependencies</strong>
+</summary>
+<p>
+<ul>
+    <li>`bcrypt`</li>
+    <li>`jsonwebtoken`</li>
+    <li>`express`</li>
+    <li>`mongoose`</li>
+    <li>`cors`</li>
+    <li>`dotenv`</li>
+</ul>
+</p>
+</details>
+
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Setup Instructions</strong>
+</summary>
+<p>
+1. **Clone the repository:**
+    ```sh
+    git clone https://github.com/yourusername/yourrepository.git
+    cd yourrepository
+    ```
+
+2. **Install dependencies:**
+    ```sh
+    npm install
+    ```
+
+3. **Configure environment variables:**
+    Create a `.env` file in the root of your project and add the following:
+    ```
+    PORT=3001
+    JWT_SECRET=your_jwt_secret_key
+    MONGO_URI=your_mongodb_uri
+    ```
+</p>
+</details>
+
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Database Setup</strong>
+</summary>
+<p>
+1. **Connect to MongoDB:**
+    Ensure you have a MongoDB instance running. You can use MongoDB Atlas for a cloud-based solution or run a local MongoDB server.
+
+2. **Populate the Database:**
+    You can manually add data using a MongoDB client like Compass or create seed scripts to populate the database.
+</p>
+</details>
+
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Running the Server</strong>
+</summary>
+<p>
+1. **Start the server:**
+    ```sh
+    npm start
+    ```
+
+2. **Access the API:**
+    The API will be available at `http://localhost:3001/api/`
+</p>
+</details>
+
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>API Endpoints</strong>
+</summary>
+<p>
+### Auth Endpoints
+
+<details>
+<summary>
+<strong>Register a new user</strong>
+</summary>
+<p>
+- **URL:** `/api/auth/users`  
+- **Method:** `POST`  
+- **Description:** Registers a new user.  
+- **Body Parameters:**  
+  - `username` (String) - The user's username.  
+  - `email` (String) - The user's email.  
+  - `password` (String) - The user's password.  
+- **Responses:**  
+  - `201 Created` - User created successfully.  
+  - `400 Bad Request` - User already exists or validation error.  
+</p>
+</details>
+
+<details>
+<summary>
+<strong>Login</strong>
+</summary>
+<p>
+- **URL:** `/api/auth/login`  
+- **Method:** `POST`  
+- **Description:** Logs in a user.  
+- **Body Parameters:**  
+  - `email` (String) - The user's email.  
+  - `password` (String) - The user's password.  
+- **Responses:**  
+  - `200 OK` - Returns a JWT token.  
+  - `401 Unauthorized` - Invalid credentials.  
+  - `404 Not Found` - User not found.  
+</p>
+</details>
+
+<details>
+<summary>
+<strong>Get all users</strong>
+</summary>
+<p>
+- **URL:** `/api/auth/users`  
+- **Method:** `GET`  
+- **Description:** Retrieves a list of all users.  
+- **Responses:**  
+  - `200 OK` - Returns a list of users.  
+  - `500 Internal Server Error` - Error fetching users.  
+</p>
+</details>
+
+<details>
+<summary>
+<strong>Get user by ID</strong>
+</summary>
+<p>
+- **URL:** `/api/auth/allusers/:userId`  
+- **Method:** `GET`  
+- **Description:** Retrieves a user by ID.  
+- **Responses:**  
+  - `200 OK` - Returns user data.  
+  - `404 Not Found` - User not found.  
+  - `500 Internal Server Error` - Error fetching user.  
+</p>
+</details>
+
+<details>
+<summary>
+<strong>Delete user</strong>
+</summary>
+<p>
+- **URL:** `/api/auth/users/:userId`  
+- **Method:** `DELETE`  
+- **Description:** Deletes a user by ID.  
+- **Responses:**  
+  - `200 OK` - User deleted successfully.  
+  - `404 Not Found` - User not found.  
+  - `500 Internal Server Error` - Error deleting user.  
+</p>
+</details>
+
+### Channel Endpoints
+
+<details>
+<summary>
+<strong>Create a new channel</strong>
+</summary>
+<p>
+- **URL:** `/api/channels`  
+- **Method:** `POST`  
+- **Description:** Creates a new channel.  
+- **Body Parameters:**  
+  - `name` (String) - The name of the channel.  
+  - `description` (String) - The description of the channel.  
+- **Responses:**  
+  - `201 Created` - Channel created successfully.  
+  - `400 Bad Request` - Channel name already exists.  
+  - `500 Internal Server Error` - Error creating channel.  
+</p>
+</details>
+
+<details>
+<summary>
+<strong>Get all channels</strong>
+</summary>
+<p>
+- **URL:** `/api/channels`  
+- **Method:** `GET`  
+- **Description:** Retrieves a list of all channels.  
+- **Responses:**  
+  - `200 OK` - Returns a list of channels.  
+  - `500 Internal Server Error` - Error fetching channels.  
+</p>
+</details>
+
+<details>
+<summary>
+<strong>Get channel details</strong>
+</summary>
+<p>
+- **URL:** `/api/channels/:channelId`  
+- **Method:** `GET`  
+- **Description:** Retrieves details of a specific channel.  
+- **Responses:**  
+  - `200 OK` - Returns channel details.  
+  - `404 Not Found` - Channel not found.  
+  - `500 Internal Server Error` - Error fetching channel details.  
+</p>
+</details>
+
+<details>
+<summary>
+<strong>Update channel</strong>
+</summary>
+<p>
+- **URL:** `/api/channels/:channelId`  
+- **Method:** `PUT`  
+- **Description:** Updates a channel by ID.  
+- **Body Parameters:**  
+  - `name` (String) - The name of the channel.  
+  - `description` (String) - The description of the channel.  
+- **Responses:**  
+  - `200 OK` - Channel updated successfully.  
+  - `400 Bad Request` - Invalid channel ID.  
+  - `404 Not Found` - Channel not found.  
+  - `500 Internal Server Error` - Error updating channel.  
+</p>
+</details>
+
+<details>
+<summary>
+<strong>Delete channel</strong>
+</summary>
+<p>
+- **URL:** `/api/channels/:channelId`  
+- **Method:** `DELETE`  
+- **Description:** Deletes a channel by ID.  
+- **Responses:**  
+  - `200 OK` - Channel deleted successfully.  
+  - `404 Not Found` - Channel not found.  
+  - `500 Internal Server Error` - Error deleting channel.  
+</p>
+</details>
+
+### Message Endpoints
+
+<details>
+<summary>
+<strong>Send a message to a channel</strong>
+</summary>
+<p>
+- **URL:** `/api/messages/channels/:channelId/messages`  
+- **Method:** `POST`  
+- **Description:** Sends a message to a specific channel.  
+- **Body Parameters:**  
+  - `content` (String) - The content of the message.  
+- **Responses:**  
+  - `201 Created` - Message sent successfully.  
+  - `500 Internal Server Error` - Error sending message.  
+</p>
+</details>
+
+<details>
+<summary>
+<strong>Get messages for a specific channel</strong>
+</summary>
+<p>
+- **URL:** `/api/messages/channels/:channelId/messages`  
+- **Method:** `GET`  
+- **Description:** Retrieves messages for a specific channel.  
+- **Responses:**  
+  - `200 OK` - Returns a list of messages.  
+  - `500 Internal Server Error` - Error fetching messages.  
+</p>
+</details>
+
+<details>
+<summary>
+<strong>Delete a message</strong>
+</summary>
+<p>
+- **URL:** `/api/messages/:messageId`  
+- **Method:** `DELETE`  
+- **Description:** Deletes a message by ID.  
+- **Responses:**  
+  - `200 OK` - Message deleted successfully.  
+  - `500 Internal Server Error` - Error deleting message.  
+</p>
+</details>
+</p>
+</details>
+
+<details>
+<summary>
+:bookmark_tabs:&nbsp;&nbsp;<strong>Error Handling</strong>
+</summary>
+<p>The API returns standard HTTP status codes to indicate success or failure of an API request. Error responses include a message explaining the error.
+
+- `200 OK` - Request succeeded.
+- `
 
 ---
 
