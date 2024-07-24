@@ -39,16 +39,30 @@ You can get a maximum of 20 points after completing this section. More detailed 
 ## List of implemented resources
 
 <details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>List of Implemented Resources</strong></summary>
 
-<bloquote>
-A list of all resourcess. Each resource should include its URL, a short description and supported methods. You should mark also which is the name of the class implementing the resource (if you have implemented such resource) Consider that you do not need to implement every resource you initially planned. &nbsp; The minimum requirements are summarized in the <a href="https://lovelace.oulu.fi/ohjelmoitava-web/ohjelmoitava-web/pwp-project-work-assignment/#minimum-requirements-and-constraints">Minimum requirements section</a> from the Project work assignment. 
+### List of Implemented Resources
 
-</bloquote>
+| **Resource Name**   | **Resource URL**                       | **Resource Description**                                    | **Supported Methods**    | **Implemented** |
+|---------------------|----------------------------------------|-------------------------------------------------------------|--------------------------|------------------|
+| User                | `/api/auth/users`                      | Manage user registration, login, and user details.         | GET, POST, DELETE        | Yes              |
+| User Details        | `/api/auth/users/:userId`              | Retrieve or delete a specific user by ID.                  | GET, DELETE              | Yes              |
+| Channel             | `/api/channels`                        | List all channels or create a new channel.                 | GET, POST                | Yes              |
+| Channel Details     | `/api/channels/:channelId`             | Retrieve, update, or delete a specific channel by ID.      | GET, PUT, DELETE         | Yes              |
+| Message             | `/api/messages/:messageId`             | Delete a specific message by ID.                           | DELETE                   | Yes              |
+| Channel Messages    | `/api/channels/:channelId/messages`    | Send a message to or retrieve messages from a specific channel. | GET, POST                | Yes              |
+
+### Unimplemented Resources
+
+While the following resources are not implemented yet, they are worth mentioning for potential future development:
+
+| **Resource Name**    | **Resource URL**                      | **Resource Description**                                | **Supported Methods** | **Implemented** |
+|----------------------|---------------------------------------|---------------------------------------------------------|-----------------------|------------------|
+| Password Recovery    | `/api/auth/forgot-password`           | Request password reset instructions.                   | POST                  | No               |
+| Password Reset       | `/api/auth/reset-password`            | Reset the user password with a token.                  | POST                  | No               |
 
 </details>
+
 
 ---
 
