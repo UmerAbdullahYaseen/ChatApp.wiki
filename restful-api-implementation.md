@@ -117,17 +117,16 @@ While the following resources are not implemented yet, they are worth mentioning
 </details>
 
 <details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Database Setup</strong>
-</summary>
-<p>
-1. **Connect to MongoDB:**
-    Ensure you have a MongoDB instance running. You can use MongoDB Atlas for a cloud-based solution or run a local MongoDB server.
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>Database Setup</strong></summary>
 
-2. **Populate the Database:**
-    You can manually add data using a MongoDB client like Compass or create seed scripts to populate the database.
-</p>
+### 1. Connect to MongoDB
+Ensure you have a MongoDB instance running. You can use MongoDB Atlas for a cloud-based solution or run a local MongoDB server.
+
+### 2. Populate the Database
+You can manually add data using a MongoDB client like Compass or create seed scripts to populate the database.
+
 </details>
+
 
 <details>
 <summary>:bookmark_tabs:&nbsp;&nbsp;<strong>Running the Server</strong></summary>
