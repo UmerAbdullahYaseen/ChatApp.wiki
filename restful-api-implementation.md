@@ -67,8 +67,6 @@ While the following resources are not implemented yet, they are worth mentioning
 
 ## Basic implementation
 
----
-:pencil2: *You do not need to write anything in this section, just complete the implementation.*
 <details>
 <summary>
 :bookmark_tabs:&nbsp;&nbsp;<strong>Project Overview</strong>
@@ -132,17 +130,17 @@ While the following resources are not implemented yet, they are worth mentioning
 </details>
 
 <details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Running the Server</strong>
-</summary>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>Running the Server</strong></summary>
 <p>
+
 1. **Start the server:**
     ```sh
-    npm start
+    node server.js
     ```
 
 2. **Access the API:**
     The API will be available at `http://localhost:3001/api/`
+
 </p>
 </details>
 
@@ -350,12 +348,56 @@ The API returns standard HTTP status codes to indicate success or failure of an 
 </p>
 </details>
 
-### RESTful API testing
+### RESTful API Testing
+<details>
+<summary><strong>Reflection on Functional Testing</strong></summary>
+<p>
+Through functional testing, key issues identified and resolved include:
 
----
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
+- **Authentication Failures:** Fixed problems with token validation and error responses.
+- **Resource Access Control:** Ensured that only authorized users could access certain endpoints.
+- **Error Responses:** Ensured that invalid requests are handled properly and appropriate error messages are returned.
 
----
+These tests ensure that the API is robust, handles various scenarios correctly, and provides meaningful error messages when something goes wrong.
+
+</p>
+</details>
+
+<details>
+<summary><strong>External Libraries Used</strong></summary>
+
+- **Jest:** Test runner and assertion library.
+- **Supertest:** HTTP assertions for testing endpoints.
+- **MongoMemoryServer:** In-memory MongoDB server for testing.
+
+</details>
+
+<details>
+<summary><strong>Running Tests</strong></summary>
+<p>
+**Install Dependencies:**  
+Ensure all necessary libraries are installed:
+```sh
+npm install
+```
+Run Tests:
+Execute the test suite using Jest:
+
+```sh
+npx jest
+```
+Test Scripts:
+Add test scripts to package.json:
+```sh
+"scripts": {
+  "test": "jest"
+}
+```
+</p>
+</details>
+
+### Database Setup:
+The tests use an in-memory MongoDB instance, so no additional database setup is required.
 
 ## REST conformance
 
@@ -470,96 +512,107 @@ JSON Web Tokens (JWT) are used to authenticate users and protect API endpoints. 
 
 ---
 
-:pencil2: *Write your text here*
-
----
-
 ## Extras
 
+---
 <details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Details on extra features</strong>
-</summary>
-<bloquote>
-This section lists the additional features that will be graded as part of the API but are not required. In addition to implementing the feature you are also asked to write a short description for each.
-</bloquote>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>Schema Validation</strong></summary>
+
+### Channel Schema (`channelListModel.js`)
+Defines the structure for channel documents:
+
+- **name:** Required, unique string identifying the channel.
+- **description:** Required string providing channel details.
+- **createdBy:** Required `ObjectId` referencing the user who created the channel.
+- **members:** Optional array of `ObjectIds` referencing users in the channel.
+- **timestamp:** Defaults to the current date and time.
+
+### Message Schema (`messagesInChannel.js`)
+Defines the structure for messages:
+
+- **channel:** Required `ObjectId` referencing the channel where the message is sent.
+- **user:** Required `ObjectId` referencing the user who sent the message.
+- **content:** Required string with the message content.
+- **timestamp:** Defaults to the current date and time.
+
+### User Schema (`UserModel.js`)
+Defines the structure for user documents:
+
+- **username:** Required, unique string with length constraints.
+- **email:** Required, unique string with email format validation.
+- **password:** Required string with length and complexity requirements.
+- **isUserOnline:** Boolean indicating online status, defaults to false.
+- **resetPasswordToken:** Optional string for password resets.
+- **resetPasswordExpires:** Optional date indicating token expiry.
+- **timestamp:** Defaults to the current date and time.
+
+These schemas enforce data integrity and validation rules for effective data management.
 
 </details>
-
-### URL Converters
-
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you used URL converters</strong>
-</summary>
-<bloquote>
-Write a short rationale of how URL converters are used, including your thoughts on the possible trade-offs. Go through all URL parameters in your API and describe whether they use a converter, what property is used for converting, or why it's not using a converter.
-</bloquote>
-</details>
-
----
-
-:pencil2: *Write your text here*
-
----
-
-### Schema Validation
-
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you used JSON schema validation</strong>
-</summary>
-<bloquote>
-Write a short description of your JSON schemas, including key decision making for choosing how to validate each field. 
-</bloquote>
-</details>
-
----
-
-:pencil2: *Write your text here*
-
----
-
-### Caching
-
-<details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you implemented server side caching</strong>
-</summary>
-<bloquote>
-Explain your caching decisions here. Include an explanation for every GET method in your API, explaining what is cached (or why it is not cached), and how long is it cached (and why). If you are using manual cache clearing, also explain when it happens.
-</bloquote>
-</details>
-
----
-
-:pencil2: *Write your text here*
 
 ---
 
 ### Authentication
-
 <details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Fill this section if you implemented authentication</strong>
-</summary>
-<bloquote>
-Explain your authentication scheme here. Describe the authentication requirements for each resource in your API, and your reasoning for the decisions. In addition, provide a plan for how API keys will be distributed, even if the distribution is not currently implemented.
-</bloquote>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>Authentication Scheme</strong></summary>
+
+### Overview
+The API employs JWT (JSON Web Token) based authentication to secure resources. JWTs provide a stateless, scalable way to manage user sessions by encoding user information in a token that is sent with each request. The token is validated server-side without maintaining session state.
+
+### Authentication Requirements for Each Resource
+
+#### User Registration and Login
+- **Endpoint:** `/api/auth/users` (POST) - User Registration
+- **Endpoint:** `/api/auth/login` (POST) - User Login
+- **Authentication Requirement:** None
+- **Reasoning:** Registration and login endpoints do not require authentication because they are intended to create new users and authenticate existing ones. The response from the login endpoint includes a JWT token for subsequent authenticated requests.
+
+#### Fetching User Details
+- **Endpoint:** `/api/auth/allusers/:userId` (GET)
+- **Authentication Requirement:** JWT Token
+- **Reasoning:** Fetching user details requires authentication to ensure that only authorized users can access sensitive information.
+
+#### Channel Operations
+- **Endpoint:** `/api/channels/channels` (POST) - Create Channel
+- **Endpoint:** `/api/channels/channels/:channelId` (GET, PUT, DELETE) - Channel Details
+- **Authentication Requirement:** JWT Token
+- **Reasoning:** Managing channels involves modifying or retrieving potentially sensitive data, so authorization is necessary to prevent unauthorized access or manipulation.
+
+#### Message Operations
+- **Endpoint:** `/api/messages/channels/:channelId/messages` (POST) - Send Message
+- **Endpoint:** `/api/messages/channels/:channelId/messages` (GET) - Get Messages
+- **Endpoint:** `/api/messages/messages/:messageId` (DELETE) - Delete Message
+- **Authentication Requirement:** JWT Token
+- **Reasoning:** Sending, retrieving, and deleting messages involves user interaction with data that should be protected from unauthorized access.
+
+### JWT Token Details
+- **Generation:** Tokens are issued upon successful user login and include encoded user information and an expiration timestamp.
+- **Expiration:** Tokens are set to expire in 1 hour to enhance security. After expiration, the user must reauthenticate to obtain a new token.
+- **Validation:** On each request to protected endpoints, the token is validated to ensure it is correctly signed, unexpired, and contains valid claims.
+
+### Plan for API Key Distribution
+
+#### API Key Generation
+- API keys will be generated during the user registration or login process. The keys will be JWTs signed with a secret key stored securely server-side.
+
+#### Distribution
+- **During Login:** After a successful login, the API key (JWT) will be sent to the client as part of the response. This key must be stored securely by the client (e.g., in local storage or cookies).
+- **Secure Transmission:** API keys will be transmitted over HTTPS to prevent interception during transmission.
+
+#### Revocation
+- If a token needs to be revoked before its expiration (e.g., due to suspected compromise), the user must reauthenticate to obtain a new token. Implement a token blacklist or similar mechanism if necessary for immediate invalidation.
+
+#### Key Management
+- **Storage:** API keys should be securely stored and managed on both the client and server sides. Avoid storing them in plaintext.
+- **Rotation:** Periodic rotation of secret keys used to sign JWTs should be implemented to enhance security.
+
+By enforcing authentication via JWTs and managing API keys carefully, the API ensures that only authorized users can access or modify protected resources, enhancing the overall security of the system.
+
 </details>
 
 ---
 
-:pencil2: *Write your text here*
-
----
-
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+# Umer Abdullah Yaseen
 
 
