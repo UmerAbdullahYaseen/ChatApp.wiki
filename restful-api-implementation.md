@@ -351,36 +351,153 @@ The API returns standard HTTP status codes to indicate success or failure of an 
 </details>
 
 ### RESTful API testing
-<details>
-<summary>
-:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
-</summary>
+# RESTful API Testing
 
-<bloquote>
-<strong>The code repository must contain: </strong>
-<ol>
-	<li>The code to test your RESTful API (Functional test)
-		<ul>
-			<li>The code of the test MUST be commented indicating what you are going to test in each test case.</li>
-			<li>The test must include values that force error messages</li>
-		</ul>
-	</li>
-	<li>The external libraries that you have used</li>
-	<li>We recommend to include a set of scripts to execute your tests.</li>
-	<li>A database file or the necessary files and scripts to automatically populate your database.</li>
-	<li>A <a href="documents/README.md">README.md</a> file containing:
-		<ul>
-			<li>Dependencies (external libraries)</li>
-			<li>Instructions on how to run the different tests for your application.</li>
-		</ul>
-	</li>
-</ol>
-Do not forget to include in the <a href="doc/README.md">README.md</a> the instructions on how to run your tests. Discuss briefly which were the main errors that you detected thanks to the functional testing.
+## <details>
+<summary>Code Repository Contents</summary>
 
-Remember that you MUST implement a functional testing suite. A detailed description of the input / output in the a REST client plugin.
+The code repository contains the following:
 
-In this section it is your responsibility that your API handles requests correctly. All of the supported methods for each resource should work. You also need to show that invalid requests are properly handled, and that the response codes are correct in each situation.
-</bloquote>
+**Test Files:**
+
+- **auth.test.js** - Tests for user authentication and management.
+- **channel.test.js** - Tests for channel operations.
+- **message.test.js** - Tests for message operations.
+
+**Test Setup:**
+
+- **setup.js** - Initializes an in-memory MongoDB database for testing.
+
+**Dependencies:**
+
+- External libraries used for testing.
+
+**Database Setup:**
+
+- Scripts to automatically populate the database if needed.
+
+**README.md:**
+
+- Instructions on running the tests.
+- Discussion of main errors detected during functional testing.
+
+</details>
+
+## <details>
+<summary>Test Files and Functionality</summary>
+
+### auth.test.js
+
+This file tests the user authentication and management endpoints.
+
+**Test user registration:**
+
+- Tests successful registration of a new user.
+- Validates that the response contains the user property.
+
+**Test user login:**
+
+- Tests login functionality and token generation.
+- Validates that the response contains the token.
+
+**Test getting user details with invalid token:**
+
+- Ensures that requests with invalid tokens return a 401 Unauthorized status.
+
+**Test user registration with existing email:**
+
+- Tests registration with an already existing email.
+- Ensures the response returns a 400 Bad Request status.
+
+**Test user deletion:**
+
+- Tests successful deletion of a user.
+- Validates that the response status is 200 OK.
+
+**After All Hook:**
+
+- Cleans up by deleting any created users.
+
+### channel.test.js
+
+This file tests the channel management endpoints.
+
+**Setup:**
+
+- Logs in and obtains a token.
+- Creates a channel for testing.
+
+**Test creating a new channel:**
+
+- Tests the creation of a new channel.
+- Validates the response contains the channel property and captures the channelId.
+
+**Test getting channel details:**
+
+- Tests retrieval of channel details using the channelId.
+- Ensures the response contains the channel property.
+
+**Test updating channel details:**
+
+- Tests updating the channel details.
+- Validates that the response message is 'Channel updated successfully'.
+
+**Test deleting a channel:**
+
+- Tests successful deletion of a channel.
+- Ensures the response message is 'Channel deleted successfully'.
+
+**After All Hook:**
+
+- Cleans up by deleting any created channels.
+
+### message.test.js
+
+This file tests message-related endpoints.
+
+**Setup:**
+
+- Registers a new user and logs in to get a token.
+- Creates a channel for testing.
+
+**Test sending a message:**
+
+- Tests sending a message to a channel.
+- Validates the response contains the content and captures the messageId.
+
+**Test getting messages from a channel:**
+
+- Tests retrieval of messages from a channel.
+- Ensures the response contains the messages property.
+
+**Test deleting a message:**
+
+- Tests successful deletion of a message.
+- Validates the response message is 'Message has been deleted successfully'.
+
+**After All Hook:**
+
+- Cleans up by deleting any created messages and channels.
+
+</details>
+
+## <details>
+<summary>External Libraries</summary>
+
+- **Jest** - Test runner and assertion library.
+- **Supertest** - HTTP assertions for testing endpoints.
+- **MongoMemoryServer** - In-memory MongoDB server for testing.
+
+</details>
+
+## <details>
+<summary>Running Tests</summary>
+
+**Install Dependencies:**
+
+Ensure all necessary libraries are installed:
+```bash
+npm install
 
 </details>
 
