@@ -177,7 +177,387 @@ For all resources you must cover:
 ---
 
 
-:pencil2: <em>Put the link to your API documentation here</em>
+<details>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>User Resource</strong></summary>
+<p>
+
+**HTTP Methods Exposed:**
+
+- **POST** `/api/auth/users`: Register a new user
+- **GET** `/api/auth/users/:id`: Get user details
+- **PUT** `/api/auth/users/:id`: Update user details
+- **DELETE** `/api/auth/users/:id`: Delete a user
+- **POST** `/api/auth/login`: Login a user
+
+**Headers:**
+
+- **Request Headers:**
+  - `Content-Type: application/json`
+  - `Authorization: Bearer <token>` (for authenticated endpoints)
+- **Response Headers:**
+  - `Content-Type: application/json`
+
+**Media Type:**
+
+- `application/json`
+
+**HTTP Request Body:**
+
+- **POST** `/api/auth/users`
+    ```json
+    {
+      "username": "testuser",
+      "email": "testuser@example.com",
+      "password": "password123"
+    }
+    ```
+
+- **POST** `/api/auth/login`
+    ```json
+    {
+      "email": "testuser@example.com",
+      "password": "password123"
+    }
+    ```
+
+- **PUT** `/api/auth/users/:id`
+    ```json
+    {
+      "username": "newusername",
+      "email": "newemail@example.com"
+    }
+    ```
+
+**HTTP Response Body:**
+
+- **POST** `/api/auth/users` (success)
+    ```json
+    {
+      "user": {
+        "_id": "123456789012345678901234",
+        "username": "testuser",
+        "email": "testuser@example.com"
+      },
+      "links": {
+        "self": "/api/auth/users/123456789012345678901234",
+        "login": "/api/auth/login",
+        "updateUser": "/api/auth/users/123456789012345678901234",
+        "deleteUser": "/api/auth/users/123456789012345678901234"
+      }
+    }
+    ```
+
+- **POST** `/api/auth/login` (success)
+    ```json
+    {
+      "token": "jwt_token",
+      "links": {
+        "self": "/api/auth/users/123456789012345678901234",
+        "updateUser": "/api/auth/users/123456789012345678901234",
+        "deleteUser": "/api/auth/users/123456789012345678901234",
+        "createChannel": "/api/channels/channels",
+        "viewChannels": "/api/channels/channels"
+      }
+    }
+    ```
+
+- **GET** `/api/auth/users/:id` (success)
+    ```json
+    {
+      "user": {
+        "_id": "123456789012345678901234",
+        "username": "testuser",
+        "email": "testuser@example.com"
+      },
+      "links": {
+        "self": "/api/auth/users/123456789012345678901234",
+        "updateUser": "/api/auth/users/123456789012345678901234",
+        "deleteUser": "/api/auth/users/123456789012345678901234",
+        "createChannel": "/api/channels/channels",
+        "viewChannels": "/api/channels/channels"
+      }
+    }
+    ```
+
+**Error Conditions:**
+
+- **POST** `/api/auth/users` (error - user already exists)
+  - **Status Code:** 400
+    ```json
+    {
+      "error": "User already exists"
+    }
+    ```
+
+- **POST** `/api/auth/login` (error - invalid credentials)
+  - **Status Code:** 401
+    ```json
+    {
+      "error": "Invalid email or password"
+    }
+    ```
+
+- **GET** `/api/auth/users/:id` (error - unauthorized)
+  - **Status Code:** 401
+    ```json
+    {
+      "error": "Unauthorized"
+    }
+    ```
+
+- **GET** `/api/auth/users/:id` (error - not found)
+  - **Status Code:** 404
+    ```json
+    {
+      "error": "User not found"
+    }
+    ```
+
+**Link Relations:**
+
+- `user-register`: **POST** `/api/auth/users`
+- `user-login`: **POST** `/api/auth/login`
+- `user-details`: **GET** `/api/auth/users/:id`
+- `user-update`: **PUT** `/api/auth/users/:id`
+- `user-delete`: **DELETE** `/api/auth/users/:id`
+
+</p>
+</details>
+
+<details>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>Channel Resource</strong></summary>
+<p>
+
+**HTTP Methods Exposed:**
+
+- **POST** `/api/channels/channels`: Create a new channel
+- **GET** `/api/channels/channels/:id`: Get channel details
+- **PUT** `/api/channels/channels/:id`: Update channel details
+- **DELETE** `/api/channels/channels/:id`: Delete a channel
+
+**Headers:**
+
+- **Request Headers:**
+  - `Content-Type: application/json`
+  - `Authorization: Bearer <token>`
+- **Response Headers:**
+  - `Content-Type: application/json`
+
+**Media Type:**
+
+- `application/json`
+
+**HTTP Request Body:**
+
+- **POST** `/api/channels/channels`
+    ```json
+    {
+      "name": "Test Channel",
+      "description": "Channel description"
+    }
+    ```
+
+- **PUT** `/api/channels/channels/:id`
+    ```json
+    {
+      "name": "Updated Channel",
+      "description": "Updated description"
+    }
+    ```
+
+**HTTP Response Body:**
+
+- **POST** `/api/channels/channels` (success)
+    ```json
+    {
+      "channel": {
+        "_id": "567890123456789012345678",
+        "name": "Test Channel",
+        "description": "Channel description"
+      },
+      "links": {
+        "self": "/api/channels/channels/567890123456789012345678",
+        "updateChannel": "/api/channels/channels/567890123456789012345678",
+        "deleteChannel": "/api/channels/channels/567890123456789012345678",
+        "sendMessage": "/api/messages/channels/567890123456789012345678/messages",
+        "getMessages": "/api/messages/channels/567890123456789012345678/messages"
+      }
+    }
+    ```
+
+- **GET** `/api/channels/channels/:id` (success)
+    ```json
+    {
+      "channel": {
+        "_id": "567890123456789012345678",
+        "name": "Test Channel",
+        "description": "Channel description"
+      },
+      "links": {
+        "self": "/api/channels/channels/567890123456789012345678",
+        "updateChannel": "/api/channels/channels/567890123456789012345678",
+        "deleteChannel": "/api/channels/channels/567890123456789012345678",
+        "sendMessage": "/api/messages/channels/567890123456789012345678/messages",
+        "getMessages": "/api/messages/channels/567890123456789012345678/messages"
+      }
+    }
+    ```
+
+**Error Conditions:**
+
+- **POST** `/api/channels/channels` (error - missing name)
+  - **Status Code:** 400
+    ```json
+    {
+      "error": "Channel name is required"
+    }
+    ```
+
+- **GET** `/api/channels/channels/:id` (error - not found)
+  - **Status Code:** 404
+    ```json
+    {
+      "error": "Channel not found"
+    }
+    ```
+
+- **PUT** `/api/channels/channels/:id` (error - unauthorized)
+  - **Status Code:** 401
+    ```json
+    {
+      "error": "Unauthorized"
+    }
+    ```
+
+**Link Relations:**
+
+- `channel-create`: **POST** `/api/channels/channels`
+- `channel-details`: **GET** `/api/channels/channels/:id`
+- `channel-update`: **PUT** `/api/channels/channels/:id`
+- `channel-delete`: **DELETE** `/api/channels/channels/:id`
+- `channel-messages`: **GET** `/api/messages/channels/:id/messages`
+- `send-message`: **POST** `/api/messages/channels/:id/messages`
+
+</p>
+</details>
+
+<details>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>Message Resource</strong></summary>
+<p>
+
+**HTTP Methods Exposed:**
+
+- **POST** `/api/messages/channels/:channelId/messages`: Send a message in a channel
+- **GET** `/api/messages/channels/:channelId/messages`: Get messages from a channel
+- **DELETE** `/api/messages/messages/:messageId`: Delete a message
+
+**Headers:**
+
+- **Request Headers:**
+  - `Content-Type: application/json`
+  - `Authorization: Bearer <token>`
+- **Response Headers:**
+  - `Content-Type: application/json`
+
+**Media Type:**
+
+- `application/json`
+
+**HTTP Request Body:**
+
+- **POST** `/api/messages/channels/:channelId/messages`
+    ```json
+    {
+      "content": "Hello, world!"
+    }
+    ```
+
+**HTTP Response Body:**
+
+- **POST** `/api/messages/channels/:channelId/messages` (success)
+    ```json
+    {
+      "message": {
+        "_id": "890123456789012345678901",
+        "content": "Hello, world!",
+        "channelId": "567890123456789012345678",
+        "createdAt": "2024-07-28T12:00:00Z"
+      },
+      "links": {
+        "self": "/api/messages/messages/890123456789012345678901",
+        "deleteMessage": "/api/messages/messages/890123456789012345678901"
+      }
+    }
+    ```
+
+- **GET** `/api/messages/channels/:channelId/messages` (success)
+    ```json
+    {
+      "messages": [
+        {
+          "_id": "890123456789012345678901",
+          "content": "Hello, world!",
+          "channelId": "567890123456789012345678",
+          "createdAt": "2024-07-28T12:00:00Z"
+        },
+        {
+          "_id": "890123456789012345678902",
+          "content": "Second message",
+          "channelId": "567890123456789012345678",
+          "createdAt": "2024-07-28T12:05:00Z"
+        }
+      ],
+      "links": {
+        "self": "/api/messages/channels/567890123456789012345678/messages",
+        "sendMessage": "/api/messages/channels/567890123456789012345678/messages"
+      }
+    }
+    ```
+
+- **DELETE** `/api/messages/messages/:messageId` (success)
+    ```json
+    {
+      "message": "Message has been deleted successfully",
+      "links": {
+        "self": "/api/messages/messages/890123456789012345678901"
+      }
+    }
+    ```
+
+**Error Conditions:**
+
+- **POST** `/api/messages/channels/:channelId/messages` (error - missing content)
+  - **Status Code:** 400
+    ```json
+    {
+      "error": "Message content is required"
+    }
+    ```
+
+- **GET** `/api/messages/channels/:channelId/messages` (error - unauthorized)
+  - **Status Code:** 401
+    ```json
+    {
+      "error": "Unauthorized"
+    }
+    ```
+
+- **DELETE** `/api/messages/messages/:messageId` (error - not found)
+  - **Status Code:** 404
+    ```json
+    {
+      "error": "Message not found"
+    }
+    ```
+
+**Link Relations:**
+
+- `send-message`: **POST** `/api/messages/channels/:channelId/messages`
+- `get-messages`: **GET** `/api/messages/channels/:channelId/messages`
+- `delete-message`: **DELETE** `/api/messages/messages/:messageId`
+
+</p>
+</details>
 
 
 ---
