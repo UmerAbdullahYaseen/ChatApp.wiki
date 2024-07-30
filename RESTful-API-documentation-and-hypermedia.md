@@ -135,9 +135,29 @@ Functional testing also revealed that some hypermedia links in the API responses
 </p>
 </details>
 
+<details>
+<summary><strong>Running Tests</strong></summary>
+<p>
+**Install Dependencies:**  
+Ensure all necessary libraries are installed:
+```sh
+npm install
+```
+Run Tests:
+Execute the test suite using Jest:
 
----
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
+```sh
+npx jest
+```
+Test Scripts:
+Add test scripts to package.json:
+```sh
+"scripts": {
+  "test": "jest"
+}
+```
+</p>
+</details>
 
 ---
 ## Justification on Hypermedia Implementation
