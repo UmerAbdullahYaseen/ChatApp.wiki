@@ -82,7 +82,20 @@ Include a state diagram of your application, with all the application states. Ea
 </details>
 
 ---
-:pencil2: *You do not need to write anything in this section, just complete the implementation.*
+<details>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>Running the Server</strong></summary>
+<p>
+
+1. **Start the server:**
+    ```sh
+    node server.js
+    ```
+
+2. **Access the API:**
+    The API will be available at `http://localhost:3001/api/`
+
+</p>
+</details>
 
 ---
 
@@ -130,19 +143,45 @@ Functional testing also revealed that some hypermedia links in the API responses
 ## Justification on Hypermedia Implementation
 
 <details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in this section. Fill this section if your API uses hypermedia</strong>
-</summary>
+<summary>:bookmark_tabs:&nbsp;&nbsp;<strong>Media Type and Link Relations</strong></summary>
+<p>
 
-<bloquote>
-Declare your chosen mediatype, and provide your reasoning for choosing that mediatype. For each custom link relation defined in your API's namespace, explain why it was needed (i.e. why there wasn't a suitable relation in the IANA standard). Explain how Connectedness is achieved in your API.
-</bloquote>
+**Media Type: JSON**
+
+- **Compact and Readable:** JSON’s structure is clean and easy to understand, which aids in debugging and maintaining code, especially in messaging applications.
+
+- **Efficient Data Exchange:** JSON’s lightweight nature reduces overhead, which is crucial for performance in real-time messaging scenarios where speed and efficiency are vital.
+
+- **Cross-Platform Compatibility:** JSON is universally supported by modern programming languages and frameworks, facilitating integration across various platforms and devices.
+
+- **Structured Data:** JSON effectively represents complex data structures such as messages, users, and metadata, which are common in messaging applications.
+
+**Custom Link Relations**
+
+- **`self`:** Links to the current resource, essential for clear navigation and referencing.
+
+- **`user`:** Directs to user profiles, filling the gap left by IANA which lacks a specific relation for this.
+
+- **`channel`:** Indicates links to channels, as IANA does not cover this relation type.
+
+- **`messages`:** Points to collections of messages, helping to organize and access them effectively.
+
+- **`createMessage`:** Specifies where to create new messages, addressing the need for creation actions not covered by IANA.
+
+- **`createChannel`:** Indicates where to create new channels, providing clarity for users on how to initiate channel creation.
+
+**Connectedness in Our API**
+
+- **Hypermedia Links (HATEOAS):** Each API response includes hypermedia links allowing clients to navigate to related resources. For example, a user profile response includes links to related resources like orders and reviews. This dynamic linking enables clients to explore the API efficiently and discover related data without hardcoded URLs.
+
+- **Custom Link Relations:** I could use custom link relations (e.g., `user:profile`, `order:details`, `product:review`) to provide specific and meaningful connections between resources. These relations clarify the purpose of each link and enhance the navigability and usability of the API. But it was not in the scope of work.
+
+- **Consistent Navigation Patterns:** We employ consistent patterns for pagination and resource navigation, such as `next`, `previous`, and `self` links. This consistency helps clients traverse paginated results and access different parts of the resource efficiently.
+
+- **Resource Metadata:** Our responses include metadata that provides context for the resources and links. Examples include pagination information, related resource links, and action links, which help clients understand the structure and state of the data they are working with.
+
+</p>
 </details>
-
----
-
-:pencil2: <em>Write your text here </em>
-
 
 ---
 
