@@ -88,37 +88,40 @@ Include a state diagram of your application, with all the application states. Ea
 
 ### RESTful API testing using hypermedia
 <details>
-<summary>
-:computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
-</summary>
+<summary>:warning:&nbsp;&nbsp;<strong>Issues Identified During Testing</strong></summary>
+<p>
 
-<bloquote>
-<strong>The code repository must contain: </strong>
-<ol>
-	<li>The code to test your RESTful API (Functional test)
-		<ul>
-			<li>The code of the test MUST be commented indicating what you are going to test in each test case.</li>
-			<li>The test must include values that force error messages</li>
-		</ul>
-	</li>
-	<li>The external libraries that you have used</li>
-	<li>We recommend to include a set of scripts to execute your tests.</li>
-	<li>A database file or the necessary files and scripts to automatically populate your database.</li>
-	<li>A <a href="documents/README.md">README.md</a> file containing:
-		<ul>
-			<li>Dependencies (external libraries)</li>
-			<li>Instructions on how to run the different tests for your application.</li>
-		</ul>
-	</li>
-</ol>
-Do not forget to include in the <a href="doc/README.md">README.md</a> the instructions on how to run your tests. Discuss briefly which were the main errors that you detected thanks to the functional testing.
+**1. Inconsistent Route Handling**
 
-Remember that you MUST implement a functional testing suite. A detailed description of the input / output in the a REST client plugin.
+During functional testing, it was observed that the API routes were inconsistent in certain cases. Specifically:
 
-In this section it is your responsibility that your API handles requests correctly. All of the supported methods for each resource should work. You also need to show that invalid requests are properly handled, and that the response codes are correct in each situation.
-</bloquote>
+- **Issue:** The **GET** `/api/auth/users/{id}` endpoint sometimes failed to retrieve user details correctly when provided with valid IDs.
+- **Example:** 
+  - The route **`/api/auth/users/123`** correctly fetched details for user ID 123.
+  - However, the route **`/api/auth/users/123/`** (with a trailing slash) resulted in a **404 Not Found** error.
 
+**2. Discrepancies in Error Messages**
+
+Another issue identified was the inconsistency in error messages returned by the API:
+
+- **Issue:** Error messages varied in format and content, leading to confusion.
+- **Examples:** 
+  - When a request was made to an invalid endpoint, the error message sometimes was **"User not found"**.
+  - At other times, the error message included **"Unauthorized: User not found"**.
+
+This lack of uniformity in error messages made it difficult to handle errors effectively.
+
+**3. Missing API Endpoints for Hypermedia Links**
+
+Functional testing also revealed that some hypermedia links in the API responses pointed to endpoints that were not implemented or exposed:
+
+- **Issue:** Hypermedia links included in responses referred to non-existent endpoints.
+- **Examples:** 
+  - The response for retrieving user details included links such as **`self: /api/messages/channels/${channelId}/messages/${messageId}`** and **`channelMessages: /api/channels/${channelId}/messages`**, but these endpoints were not available in the current API implementation.
+
+</p>
 </details>
+
 
 ---
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
