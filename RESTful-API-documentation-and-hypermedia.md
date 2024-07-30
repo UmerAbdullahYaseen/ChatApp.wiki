@@ -605,9 +605,4 @@ For all resources you must cover:
 ---
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+Umer Abdullah Yaseen
