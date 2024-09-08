@@ -158,9 +158,7 @@ Provide a use case diagram of your application. For each case, specify which is 
 </details>
 
 ---
-
-
-:pencil2: *Draw your diagram here including a discussion of use cases*
+https://ibb.co/cJnS43P
 
 ---
 
