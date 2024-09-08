@@ -159,6 +159,8 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 https://ibb.co/cJnS43P
+https://ibb.co/dfWPYKZ
+https://ibb.co/r5yYC3s
 
 ---
 
@@ -179,7 +181,7 @@ Draw a diagram of the client layout. Students can use any software they want to 
 
 ---
 
-:pencil2: *Add your diagrams here*
+https://coral-dasya-76.tiiny.site/
 
 ---
 
