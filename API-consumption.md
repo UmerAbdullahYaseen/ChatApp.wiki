@@ -44,22 +44,102 @@ You can get a maximum of 30 points after completing this section. You can check 
 
 
 ## Client application description
-### Overview
+---
+
 <details>
-<summary>
-:bookmark_tabs:&nbsp;&nbsp;<strong>Content that must be included in the section</strong>
-</summary>
+  <summary>Overview</summary>
 
-<bloquote>
-You must provide a description of the application. You must clarify which are the goals of the application and why a user would like to use this application. <strong>You must also state what is the functionality provided by the RESTful API used by this application.</strong>
+This client-side application is a messaging system built with **React**, designed to interact with a **RESTful API**. The system enables users to communicate across various channels by sending and receiving messages. The application features a simple, user-friendly interface that supports efficient and scalable interaction with chat channels.
 
+The primary goals of this application are to provide an intuitive chat experience where users can:
 
-</bloquote>
+- **Create channels** for different topics or groups.
+- **Send messages** to channels in real-time.
+- **Receive messages** from other users in the selected channels.
+- **Clear chat history** for specific channels.
+- **Delete channels** that are no longer needed.
+
+The client-side app communicates with a RESTful API, which serves as the backend, handling the management of channels, messages, and user sessions. While the REST API is used for traditional **CRUD (Create, Read, Update, Delete)** operations.
+
+---
+
+## Goals of the Application
+
+1. **Chat Communication**  
+   Users can communicate across multiple channels.
+   
+2. **User-Friendly Channel Management**  
+   Users can easily create, delete, and switch between channels to manage different conversations.
+
+3. **Persistent Message Storage**  
+   Messages are stored on the server and retrieved even when users leave and return to a channel.
+
+4. **Dynamic Message History**  
+   Users can clear a channel’s message history, providing a fresh slate for new conversations.
+
+5. **Enriched Conversations with Third-Party APIs**  
+   Users can enhance chat experiences by sending random jokes fetched from external APIs, making conversations more engaging.
+
+---
+
+## Why Users Would Like to Use This Application
+
+- **Simple and Intuitive Interface**  
+  The user interface is easy to navigate, allowing for quick channel creation, switching, and participation in conversations.
+
+- **Messaging**  
+  Messages are sent and received instantly, providing a smooth and engaging chat experience.
+
+- **Channel Management**  
+  Users can create channels for different purposes (e.g., work, hobbies, events), keeping conversations organized.
+
+- **Customizable Chat Experience**  
+  Users can clear chat history when needed or send fun messages like random jokes from external APIs.
+
+- **No Setup Hassle**  
+  The app requires no complex configurations, providing a seamless chat experience right out of the box.
+
+---
+
+## Functionality Provided by the RESTful API
+
+### Channel Management
+
+- **Create New Channels**  
+  Users can create channels for specific conversations, such as teams or topics.
+
+- **Delete Channels**  
+  Users can delete channels they no longer need.
+
+- **Fetch Channels**  
+  Retrieve a list of available channels that users can join or interact with.
+
+### Message Management
+
+- **Send Messages**  
+  Users can send messages to specific channels, which the API stores and broadcasts.
+
+- **Receive Messages**  
+  The API provides message history for channels, so users can view past conversations when joining.
+
+- **Clear Chat History**  
+  Users can clear the message history of a channel, starting a fresh conversation.
+
+### Third-Party Integration
+
+- **Fetch Random Jokes**  
+  Integrates with a third-party joke API, allowing users to send random jokes to a channel for a more dynamic conversation.
+
+### User Authentication and Session Management
+
+- **Login/Signup**  
+  The API provides user authentication endpoints for secure, personalized chat experiences.
+
+- **Token-Based Authorization**  
+  Sensitive actions like sending messages or managing channels are secured by token-based authorization, ensuring only authenticated users can perform these actions.
 
 </details>
 
----
-:pencil2: *Write here your application description*
 
 ---
 
