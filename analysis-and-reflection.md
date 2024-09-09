@@ -225,12 +225,7 @@ Make sincere comments about the course. How this course could be improved? What 
 
 <details>
   <summary>Click to expand</summary>
-
-While the course content was excellent and aligned with current industry needs, I experienced significant frustration when both of my group mates left. As it was a team project, handling it solo proved challenging, especially when I faced obstacles that would have benefited from collaboration.
-
-To improve the course, it would be helpful to incorporate measures for ensuring team stability, such as better support in forming teams or guidelines for addressing group dynamics.
-
-However, I believe the course's content should remain unchanged, as it effectively covers essential topics and skills that are highly relevant in today's job market. Overall, with some adjustments in team management, the course could provide an even better learning experience.
+I believe the course's content should remain unchanged, as it effectively covers essential topics and skills that are highly relevant in today's job market. Overall, with some adjustments in team management, the course could provide an even better learning experience.
 
 </details>
 
