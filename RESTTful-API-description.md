@@ -112,7 +112,50 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+# Main Concepts for the Messaging Web API
+
+<details>
+  <summary>Click to expand</summary>
+
+## User
+- Represents individuals interacting with the system.
+- Each user has a profile with basic information (username, email) and can send and receive messages.
+
+---
+
+## Channel
+- A space for message exchange, characterized by a name, description, and a list of users.
+- Channels may contain multiple messages and can be created or joined by users.
+
+---
+
+## Message
+- The content shared within a channel, including details like the sender, content, timestamp, and associated channel.
+- Messages can be sent, retrieved, and deleted.
+
+---
+
+## Thread (optional)
+- A grouping of messages within a channel, enabling organized discussions around specific topics.
+
+---
+
+## Relationships Among Concepts
+
+1. **Users and Channels**  
+   - Users can create or join channels, where communication occurs among members.
+
+2. **Channels and Messages**  
+   - Channels can contain multiple messages sent by users.
+
+3. **Messages and Threads (if implemented)**  
+   - Threads group messages, allowing focused discussions within a channel.
+
+4. **Users and Messages**  
+   - Each message is linked to the user who sent it, enabling users to retrieve their messages and those from others in the channel.
+
+</details>
+
 
 ---
 
