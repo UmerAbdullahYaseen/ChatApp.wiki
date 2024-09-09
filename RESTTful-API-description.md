@@ -173,7 +173,35 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+# Client: Messaging Application
+
+<details>
+  <summary>Click to expand</summary>
+
+## Functionality
+The **Messaging Application** is a client-side tool that enables users to interact with the messaging system by sending and receiving messages in real-time within various channels.
+
+---
+
+## Usage of the Web API
+
+1. **User Authentication**  
+   - The client uses the API's authentication endpoints to allow users to register and log in.
+   - It sends user credentials to the API and receives a token for subsequent requests.
+
+2. **Channel Management**  
+   - The application interacts with the API to create new channels and retrieve a list of existing channels.
+   - Users can join or leave channels through API calls.
+
+3. **Message Handling**  
+   - Users can send messages to specific channels by invoking the appropriate API endpoints, which handle the storage and retrieval of messages.
+   - The client periodically polls the API to fetch new messages in real-time.
+
+4. **User Profiles**  
+   - The client retrieves and displays user profile information using API calls to enhance user interaction and experience.
+
+</details>
+
 
 
 
@@ -195,16 +223,45 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 
-:pencil2: *Write your text here*
+# Resembling API: Slack API
+
+<details>
+  <summary>Click to expand</summary>
+
+## Functionality Provided by the Slack API
+The **Slack API** enables real-time communication and collaboration in a workspace, offering core functionalities such as:
+
+1. **Messaging**  
+   - Send, receive, and manage messages in public and private channels, including support for rich formatting and threading.
+
+2. **Channel Management**  
+   - Create, archive, and manage channels, with options to list and access details of all channels.
+
+3. **User Management**  
+   - Authenticate users, access profiles, and track user presence (online/offline).
+
+4. **Real-time Events**  
+   - Use WebSocket connections for real-time updates on messages and user activity.
+
+5. **File Sharing**  
+   - Upload, share, and manage files within messages and channels.
+
+6. **Search**  
+   - Find messages, files, and users across the workspace.
 
 ---
 
+## API Classification
+The **Slack API** is classified as a **CRUD REST API** because it focuses on resources (channels, messages, users) that can be created, read, updated, and deleted using standard HTTP methods. It also maintains stateless interactions and communicates primarily through **JSON**.
 
-## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+---
+
+## Example Client: Slack Desktop Application
+The **Slack desktop application** is a client for the Slack API, providing a graphical interface for users to:
+
+- **Messaging**: Engage in real-time conversations and manage notifications.
+- **Channel Interaction**: Create channels, view history, and search messages.
+- **User Management**: Update profiles and check user presence.
+
+</details>
+
