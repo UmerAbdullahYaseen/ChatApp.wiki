@@ -233,8 +233,11 @@ Draw the screen workflow of your client (which are the possible screens that you
 </details>
 
 ---
-
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
+https://ibb.co/rQV8k3P
+https://ibb.co/DKmx1D3
+https://ibb.co/YfcHWzQ
+https://ibb.co/BNtqzyY
+https://ibb.co/bmDLG2r
 
 ---
 
@@ -258,7 +261,53 @@ You must provide a description of the service. You must clarify which are the go
 
 ---
 
-:pencil2: *Write your description here*
+<details>
+  <summary>Email Notification Service (Welcome Email)</summary>
+
+## Overview
+
+The **Email Notification Service**, implemented using **Nodemailer**, sends a personalized welcome email to users after their first login. This service enhances user engagement, provides onboarding information, and confirms successful login.
+
+---
+
+## Goals
+
+1. **User Engagement**  
+   Welcome users with a friendly, personalized email.
+
+2. **Onboarding**  
+   Provide key app features and tips to help users get started.
+
+3. **Login Confirmation**  
+   Assure users that their login was successful with an email notification.
+
+---
+
+## Service Interaction with API & Client
+
+1. **Login Trigger**  
+   When a user logs in, the API verifies their credentials.
+
+2. **Email Service Call**  
+   After successful login, the API calls the Email Notification Service.
+
+3. **Email Sent**  
+   The service uses **Nodemailer** to send the welcome email asynchronously, ensuring a smooth user experience without delay in the main application.
+
+---
+
+## Use Case
+
+Upon the first login, users receive a welcome email that includes:
+
+- Key app information.
+- Tips for getting started.
+- Confirmation of successful login.
+
+This auxiliary service enhances the overall user experience by offloading the email-sending process from the main API, allowing for more efficient application performance.
+
+</details>
+
 
 ---
 
@@ -278,7 +327,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-:pencil2: *Put your diagram here*
+https://ibb.co/0hf8yzs
 
 ---
 ## Auxiliary service implementation
