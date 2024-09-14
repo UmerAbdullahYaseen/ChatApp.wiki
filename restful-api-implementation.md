@@ -610,6 +610,14 @@ By enforcing authentication via JWTs and managing API keys carefully, the API en
 </details>
 
 ---
+While ESLint itself does not provide a direct "score" like PyLint, you can interpret the number of errors and warnings as follows:
+
+* No Errors: Excellent quality
+* 1-2 Errors: Good quality, but some improvements needed
+* 3-5 Errors: Fair quality, requires attention
+* More than 5 Errors: Poor quality, significant revisions required
+
+# But the backend of this application contains *no errors*
 
 ## Resources allocation
 # Umer Abdullah Yaseen
