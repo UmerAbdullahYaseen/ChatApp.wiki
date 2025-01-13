@@ -229,3 +229,6 @@ I believe the course's content should remain unchanged, as it effectively covers
 
 </details>
 
+### Acknowledgments
+This document was refined and formatted with the assistance of OpenAI's ChatGPT. ChatGPT provided suggestions on language, formatting, and clarity.
+
