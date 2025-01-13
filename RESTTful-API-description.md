@@ -265,3 +265,5 @@ The **Slack desktop application** is a client for the Slack API, providing a gra
 
 </details>
 
+### Acknowledgments
+This document was refined and formatted with the assistance of OpenAI's ChatGPT. ChatGPT provided suggestions on language, formatting, and clarity.
