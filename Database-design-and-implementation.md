@@ -188,6 +188,9 @@ ChatApp-ERD (https://drive.google.com/file/d/16OnWF4fXCKIwfJZ1ay61TMdvvi9gM3e9/v
 
 ---
 
+### Acknowledgments
+This document was refined and formatted with the assistance of OpenAI's ChatGPT. ChatGPT provided suggestions on language, formatting, and clarity.
+
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
