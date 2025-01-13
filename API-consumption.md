@@ -365,6 +365,10 @@ https://ibb.co/0hf8yzs
 
 ---
 
+### Acknowledgments
+This document was refined and formatted with the assistance of OpenAI's ChatGPT. ChatGPT provided suggestions on language, formatting, and clarity.
+
+
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
