@@ -619,6 +619,9 @@ While ESLint itself does not provide a direct "score" like PyLint, you can inter
 
 # But the backend of this application contains *no errors*
 
+### Acknowledgments
+This document was refined and formatted with the assistance of OpenAI's ChatGPT. ChatGPT provided suggestions on language, formatting, and clarity.
+
 ## Resources allocation
 # Umer Abdullah Yaseen
 
