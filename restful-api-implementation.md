@@ -617,6 +617,8 @@ While ESLint itself does not provide a direct "score" like PyLint, you can inter
 * 3-5 Errors: Fair quality, requires attention
 * More than 5 Errors: Poor quality, significant revisions required
 
+       npm run lint
+
 # But the backend of this application contains *no errors*
 
 ### Acknowledgments
