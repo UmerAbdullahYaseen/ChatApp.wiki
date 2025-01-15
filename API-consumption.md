@@ -306,8 +306,64 @@ Upon the first login, users receive a welcome email that includes:
 
 This auxiliary service enhances the overall user experience by offloading the email-sending process from the main API, allowing for more efficient application performance.
 
+
+
 </details>
 
+<details>
+<summary> Message Archiving Service </summary>
+
+The **Message Archiving Service** is a helpful tool designed to automatically clean up our chat database. By archiving old messages, it ensures better performance, optimized storage, and secure data management. 
+
+---
+
+## How It Works
+
+The service moves messages older than **15 messages per chat** to a separate storage area within our **MongoDB database**. This keeps our main database tidy and improves message retrieval speeds.
+
+---
+
+## Key Goals
+
+1. **Keep the database clean**  
+   Prevent clutter by removing old messages from the active database.
+
+2. **Improve performance**  
+   A smaller active database ensures faster message retrieval for everyone.
+
+3. **Keep data safe**  
+   Archived messages are securely stored for future reference or legal requirements.
+
+4. **Optimize storage**  
+   By separating active and archived messages, we manage storage more effectively.
+
+---
+
+## Features
+
+- **Automated Archiving**  
+  Runs automatically at regular intervals to identify and archive old messages.
+
+- **Manual Triggering**  
+  Allows manual activation for specific chats or during busy times.
+
+- **Integration with Main API**  
+  Communicates with the main API to identify and move the appropriate messages seamlessly.
+
+---
+
+## Benefits
+
+- Improved performance and user experience.  
+- Efficient storage management.  
+- Secure and organized long-term message retention.  
+- Easy retrieval and analysis of archived data.  
+
+---
+
+This service runs smoothly in the background, ensuring our chat database remains efficient and reliable for everyone.
+
+</details>
 
 ---
 
