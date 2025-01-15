@@ -383,7 +383,7 @@ Provide a diagram that shows how the service communicates with other parts in th
 
 ---
 
-https://ibb.co/0hf8yzs
+https://ibb.co/PT8kD2H
 
 ---
 ## Auxiliary service implementation
